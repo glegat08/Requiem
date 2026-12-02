@@ -1,0 +1,86 @@
+# build directories
+build/
+out/
+cmake-build-*/
+
+# in-source cmake build
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+_deps/
+Makefile
+
+# user presets
+CMakeUserPresets.json
+
+# object files
+*.o
+*.obj
+*.ilk
+*.pch
+*.gch
+
+# libraries
+*.lib
+*.a
+*.dll
+*.so
+*.dylib
+*.exp
+
+# executables
+*.exe
+*.out
+*.app
+
+# debug symbols
+*.pdb
+*.idb
+
+# visual studio
+.vs/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.ipch
+*.tlog
+*.log
+x64/
+x86/
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
+# vscode
+.vscode/
+
+# clion
+.idea/
+
+# compiled shaders
+*.spv
+
+# renderdoc captures
+*.rdc
+
+# tracy captures
+*.tracy
+
+# imgui layout
+imgui.ini
+
+# windows
+Thumbs.db
+desktop.ini
+
+# macos
+.DS_Store
