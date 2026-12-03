@@ -4,6 +4,8 @@
 
 #include <cmath>
 #include <concepts>
+#include <cassert>
+#include <cstddef>
 
 namespace Requiem
 {
@@ -14,6 +16,40 @@ namespace Requiem
 		T y = T{};
 		T z = T{};
 		T w = T{};
+
+		constexpr T& operator[](std::size_t index)
+		{
+			assert(index < 4);
+
+			switch (index)
+			{
+			case 0:
+				return x;
+			case 1:
+				return y;
+			case 2:
+				return z;
+			default:
+				return w;
+			}
+		}
+
+		constexpr const T& operator[](std::size_t index) const
+		{
+			assert(index < 4);
+
+			switch (index)
+			{
+			case 0:
+				return x;
+			case 1:
+				return y;
+			case 2:
+				return z;
+			default:
+				return w;
+			}
+		}
 
 		constexpr Vector4& operator+=(const Vector4& other)
 		{

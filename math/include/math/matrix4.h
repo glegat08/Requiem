@@ -4,6 +4,10 @@
 
 #include <array>
 #include <cstddef>
+#include <cmath>
+#include <concepts>
+#include <optional>
+#include <utility>
 
 namespace Requiem
 {
@@ -63,5 +67,65 @@ namespace Requiem
 				Vector4<T>{ columns[0].w, columns[1].w, columns[2].w, columns[3].w }
 			}
 		};
+	}
+
+	template <std::floating_point T>
+	std::optional<Matrix4<T>> inverse(const Matrix4<T>& matrix)
+	{
+		constexpr std::size_t SIZE = 4;
+
+		// augmented matrix [ matrix | indentity ], stored row by row
+		std::array<std::array<T, 2 * SIZE>, SIZE> rows{};
+
+		for (std::size_t row = 0; row < SIZE; ++row)
+		{
+			for (std::size_t column = 0; column < SIZE; ++column)
+				rows[row][column] = matrix.columns[column][row];
+
+			rows[row][SIZE + row] = T{ 1 };
+		}
+
+		for (std::size_t pivot = 0; pivot < SIZE; ++pivot)
+		{
+			// row with the largest value in the pivot column
+			std::size_t best_row = pivot;
+
+			for (std::size_t row = pivot + 1; row < SIZE; ++row)
+				if (std::abs(rows[row][pivot]) > std::abs(rows[best_row][pivot]))
+					best_row = row;
+
+			// zero column => not invertible
+			if (rows[best_row][pivot] == T{})
+				return std::nullopt;
+
+			std::swap(rows[pivot], rows[best_row]);
+
+			// pivot row divided by the pivot
+			const T pivot_value = rows[pivot][pivot];
+
+			for (T& value : rows[pivot])
+				value /= pivot_value;
+
+			// pivot column cleared in every other now
+			for (std::size_t row = 0; row < SIZE; ++row)
+			{
+				if (row == pivot)
+					continue;
+
+				const T factor = rows[row][pivot];
+
+				for (std::size_t column = 0; column < 2 * SIZE; ++column)
+					rows[row][column] -= factor * rows[pivot][column];
+			}
+		}
+
+		// right half => inverse
+		Matrix4<T> result;
+
+		for (std::size_t row = 0; row < SIZE; ++row)
+			for (std::size_t column = 0; column < SIZE; ++column)
+				result.columns[column][row] = rows[row][SIZE + column];
+
+		return result;
 	}
 }
