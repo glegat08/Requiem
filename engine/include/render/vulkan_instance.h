@@ -18,7 +18,7 @@ namespace Requiem
 		VkInstance handle() const;
 
 	private:
-		VkInstance m_instance = VK_NULL_HANLDE;
+		VkInstance m_instance = VK_NULL_HANDLE;
 		VkDebugUtilsMessengerEXT m_debug_messenger = VK_NULL_HANDLE;
 	};
 }
