@@ -1,7 +1,7 @@
 #pragma once
 
-#include "matrix4.h"
-#include "vector3.h"
+#include "math/matrix4.h"
+#include "math/vector3.h"
 
 #include <cmath>
 #include <concepts>

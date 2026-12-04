@@ -60,7 +60,7 @@ namespace Requiem
 	template <typename T>
 	constexpr Vector2<T> operator-(Vector2<T> left, const Vector2<T>& right)
 	{
-		left -= right;
+		return left -= right;
 	}
 
 	template <typename T>

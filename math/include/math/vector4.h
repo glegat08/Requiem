@@ -1,6 +1,6 @@
 #pragma once
 
-#include "vector3.h"
+#include "math/vector3.h"
 
 #include <cmath>
 #include <concepts>
@@ -111,7 +111,7 @@ namespace Requiem
 	}
 
 	template <typename T>
-	constexpr Vector4<T> operator-(Vector4<T> vector, T scalar)
+	constexpr Vector4<T> operator-(const Vector4<T>& vector)
 	{
 		return { -vector.x, -vector.y, -vector.z, -vector.w };
 	}
@@ -121,7 +121,7 @@ namespace Requiem
 	{
 		return vector *= scalar;
 	}
-
+	
 	template <typename T>
 	constexpr Vector4<T> operator*(T scalar, Vector4<T> vector)
 	{
