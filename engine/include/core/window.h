@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 struct GLFWwindow;
 
@@ -25,6 +26,7 @@ namespace Requiem
         bool should_close() const;
         void poll_events() const;
         GLFWwindow* native_handle() const;
+        std::vector<const char*> required_instance_extensions() const;
 
     private:
         GLFWwindow* m_handle = nullptr;

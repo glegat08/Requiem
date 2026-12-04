@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/window.h"
+#include "render/vulkan_instance.h"
 
 namespace Requiem
 {
@@ -13,5 +14,6 @@ namespace Requiem
 
 	private:
 		Window m_window;
+		VulkanInstance m_vulkan_instance;
 	};
 }

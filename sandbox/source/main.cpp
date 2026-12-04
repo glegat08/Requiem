@@ -13,24 +13,6 @@
 
 int main()
 {
-	std::cout << std::fixed << std::setprecision(3);
-
-	const Requiem::Quaternionf quarter_turn = Requiem::axis_angle(Requiem::Vector3f{ 0.0f, 0.0f, 1.0f }, Requiem::radians(90.0f));
-	const Requiem::Vector3f rotated = Requiem::rotate(quarter_turn, Requiem::Vector3f{ 1.0f, 0.0f, 0.0f });
-
-	const Requiem::Quaternionf half_way = Requiem::slerp(Requiem::Quaternionf{}, quarter_turn, 0.5f);
-	const Requiem::Vector3f half_rotated = Requiem::rotate(half_way, Requiem::Vector3f{ 1.0f, 0.0f, 0.0f });
-
-	const Requiem::Quaternionf diagonal_turn = Requiem::axis_angle(Requiem::Vector3f{ 1.0f, 1.0f, 1.0f }, Requiem::radians(120.0f));
-	const Requiem::Vector3f diagonal_rotated = Requiem::rotate(diagonal_turn, Requiem::Vector3f{ 1.0f, 0.0f, 0.0f });
-
-	const Requiem::Vector4f from_matrix = Requiem::to_matrix(quarter_turn) * Requiem::Vector4f{ 1.0f, 0.0f, 0.0f, 1.0f };
-
-	std::cout << rotated.x << ' ' << rotated.y << ' ' << rotated.z << '\n';
-	std::cout << half_rotated.x << ' ' << half_rotated.y << ' ' << half_rotated.z << '\n';
-	std::cout << diagonal_rotated.x << ' ' << diagonal_rotated.y << ' ' << diagonal_rotated.z << '\n';
-	std::cout << from_matrix.x << ' ' << from_matrix.y << ' ' << from_matrix.z << '\n';
-
 	try
 	{
 		Requiem::Application application;

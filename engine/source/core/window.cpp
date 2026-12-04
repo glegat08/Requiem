@@ -43,4 +43,16 @@ namespace Requiem
 	{
 		return m_handle;
 	}
+
+	std::vector<const char*> Window::required_instance_extensions() const
+	{
+		uint32_t extension_count = 0;
+		const char** extensions = glfwGetRequiredInstanceExtensions(&extension_count);
+
+		// no vulkan loader => null
+		if (!extensions)
+			throw std::runtime_error("vulkan not supported by glfw");
+
+		return { extensions, extensions + extension_count };
+	}
 }

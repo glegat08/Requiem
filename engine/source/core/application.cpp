@@ -10,6 +10,7 @@ namespace Requiem
 
 	Application::Application()
 		: m_window({ .title = "Requiem", .width = WINDOW_WIDTH, .height = WINDOW_HEIGHT })
+		, m_vulkan_instance(m_window.required_instance_extensions())
 	{
 	}
 
