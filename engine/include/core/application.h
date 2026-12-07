@@ -1,7 +1,7 @@
 #pragma once
 
 #include "core/window.h"
-#include "render/vulkan_instance.h"
+#include "render/renderer.h"
 
 namespace Requiem
 {
@@ -13,7 +13,8 @@ namespace Requiem
 		void run();
 
 	private:
+		// window first => created before the renderer, destroyed after it
 		Window m_window;
-		VulkanInstance m_vulkan_instance;
+		Renderer m_renderer;
 	};
 }

@@ -1,6 +1,7 @@
 #include "render/vulkan_instance.h"
 
 #include "render/vulkan_check.h"
+#include "render/vulkan_enumerate.h"
 
 #include <cstdint>
 #include <cstring>
@@ -19,24 +20,16 @@ namespace Requiem
 
 		constexpr const char* VALIDATION_LAYER = "VK_LAYER_KHRONOS_validation";
 
+		// lower => loader and layer details shown too
+		constexpr VkDebugUtilsMessageSeverityFlagBitsEXT MINIMUM_SEVERITY = VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT;
+
 		bool is_layer_available(const char* layer_name)
 		{
-			std::vector<VkLayerProperties> layers;
-			VkResult result = VK_INCOMPLETE;
-
-			// layer list changed between both calls => incomplete, retry
-			while (result == VK_INCOMPLETE)
-			{
-				uint32_t layer_count = 0;
-
-				check_vulkan(vkEnumerateInstanceLayerProperties(&layer_count, nullptr), "failed to count vulkan layers");
-
-				layers.resize(layer_count);
-				result = vkEnumerateInstanceLayerProperties(&layer_count, layers.data());
-				layers.resize(layer_count);
-			}
-
-			check_vulkan(result, "failed to list vulkan layers");
+			const std::vector<VkLayerProperties> layers = enumerate_vulkan<VkLayerProperties>([](uint32_t* count,
+				VkLayerProperties* data)
+				{
+					return vkEnumerateInstanceLayerProperties(count, data);
+				}, "failed to list vulkan layers");
 
 			for (const VkLayerProperties& layer : layers)
 				if (std::strcmp(layer.layerName, layer_name) == 0)
@@ -99,15 +92,24 @@ namespace Requiem
 			return VK_FALSE;
 		}
 
+		VkDebugUtilsMessageSeverityFlagsEXT severities_from(VkDebugUtilsMessageSeverityFlagBitsEXT minimum)
+		{
+			constexpr VkDebugUtilsMessageSeverityFlagsEXT ALL_SEVERITIES =
+				VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT |
+				VK_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT |
+				VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT |
+				VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT;
+
+			// severity bits sorted => every bit below the minimum cleared
+			return ALL_SEVERITIES & ~(static_cast<VkDebugUtilsMessageSeverityFlagsEXT>(minimum) - 1);
+		}
+
 		VkDebugUtilsMessengerCreateInfoEXT debug_messenger_info()
 		{
 			return
 			{
 				.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT,
-				.messageSeverity = VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT |
-								   VK_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT |
-								   VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT |
-								   VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT,
+				.messageSeverity = severities_from(MINIMUM_SEVERITY),
 				.messageType = VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT |
 							   VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT |
 							   VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT,
